@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ginf.atelierjdbcjavafx.controller.AddStudentController"
+            styleClass="app-root">
+
+    <!-- Titre en haut -->
+    <top>
+        <Label text="Ajouter / Modifier un étudiant"
+               BorderPane.alignment="CENTER"
+               styleClass="header-label">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+        </Label>
+    </top>
+
+    <!-- Formulaire au centre -->
+    <center>
+        <VBox spacing="15" styleClass="card">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <children>
+                <!-- Carte formulaire -->
+                <VBox spacing="15">
+                    <padding>
+                        <Insets top="15" right="15" bottom="15" left="15"/>
+                    </padding>
+                    <style>
+                        -fx-background-color: #f8f9fa;
+                        -fx-background-radius: 10;
+                        -fx-border-color: #d0d0d0;
+                        -fx-border-radius: 10;
+                    </style>
+
+                    <children>
+                        <!-- Grille labels / champs -->
+                        <GridPane hgap="12" vgap="10">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="120" halignment="RIGHT"/>
+                                <ColumnConstraints minWidth="250" hgrow="ALWAYS"/>
+                            </columnConstraints>
+
+                            <children>
+                                <!-- ID étudiant -->
+                                <Label text="ID étudiant :" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtId"
+                                           promptText="Ex : E1"
+                                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                <!-- Nom complet -->
+                                <Label text="Nom complet :" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtName"
+                                           promptText="Ex : Sara El Amrani"
+                                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                <!-- Moyenne -->
+                                <Label text="Moyenne :" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtMoyenne"
+                                           promptText="Ex : 15.75"
+                                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                <!-- Formation (choisie par l'utilisateur) -->
+                                <Label text="Formation :" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                <ComboBox fx:id="cbFormation"
+                                          promptText="Choisir une formation"
+                                          GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                            </children>
+                        </GridPane>
+
+                        <!-- Message d'erreur -->
+                        <Label fx:id="lblError"
+                               text=""
+                               wrapText="true"
+                               visible="false"
+                               styleClass="error-label"/>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </center>
+
+    <!-- Boutons en bas -->
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT"
+              BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="10" right="15" bottom="10" left="15"/>
+            </padding>
+            <children>
+                <Button text="Annuler"
+                        onAction="#onCancel"
+                        cancelButton="true"
+                        styleClass="secondary-button"/>
+                <Button text="Enregistrer"
+                        onAction="#onSave"
+                        defaultButton="true"
+                        styleClass="primary-button"/>
+            </children>
+        </HBox>
+    </bottom>
+</BorderPane>
