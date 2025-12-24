@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ginf.atelierjdbcjavafx.controller.DossierController"
+            style="-fx-background-color: #f5f7fb;">
+
+    <top>
+        <HBox spacing="10" style="-fx-padding: 16;">
+            <Label text="Dossiers Administratifs"
+                   style="-fx-font-size: 18px; -fx-font-weight: 700; -fx-text-fill: #0f172a;"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="10" style="-fx-padding: 16;">
+            <TableView fx:id="table" prefWidth="620" prefHeight="520">
+                <columns>
+                    <TableColumn fx:id="colEleve" text="Élève" prefWidth="240"/>
+                    <TableColumn fx:id="colNumero" text="N° Inscription" prefWidth="150"/>
+                    <TableColumn fx:id="colDate" text="Date création" prefWidth="150"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="8">
+                <Button text="Rafraîchir" onAction="#refresh"/>
+                <Button text="Supprimer" onAction="#deleteSelected"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="12" style="-fx-padding: 16;">
+            <Label text="Formulaire dossier" style="-fx-font-size: 15px; -fx-font-weight: 700;"/>
+
+            <GridPane hgap="12" vgap="12">
+                <Label text="Élève" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbEleve" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="340"/>
+
+                <Label text="Numéro d'inscription" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="tfNumero" GridPane.rowIndex="1" GridPane.columnIndex="1" promptText="Ex: 2024001"/>
+
+                <Label text="Date de création" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="dpDate" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <HBox spacing="10">
+                <Button text="Nouveau" onAction="#newForm"/>
+                <Button text="Enregistrer" onAction="#save"/>
+                <Button text="Modifier" onAction="#update"/>
+            </HBox>
+
+            <Separator/>
+
+            <Label text="Règle : un seul dossier par élève (relation 1–1)"
+                   style="-fx-text-fill: #475569;"/>
+        </VBox>
+    </center>
+
+</BorderPane>

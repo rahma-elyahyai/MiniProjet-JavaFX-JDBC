@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<DialogPane fx:id="dialogPane"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ginf.atelierjdbcjavafx.controller.DossierDialogController"
+            style="-fx-background-color: white;">
+
+    <!-- CONTENU -->
+    <content>
+        <VBox spacing="18" style="-fx-padding: 26;">
+
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT"
+                  style="-fx-background-color: #3b82f6; -fx-padding: 14; -fx-background-radius: 10;">
+                <Label text="Dossier Administratif"
+                       style="-fx-font-size: 18px; -fx-font-weight: 700; -fx-text-fill: white;"/>
+            </HBox>
+
+            <!-- Élève -->
+            <Label fx:id="lbEleve"
+                   text="Élève : ..."
+                   style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #0f172a;
+                          -fx-background-color: #f1f5f9; -fx-padding: 10;
+                          -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-radius: 10;"/>
+
+            <!-- Form -->
+            <GridPane hgap="14" vgap="14">
+                <Label text="Numéro d'inscription"
+                       GridPane.rowIndex="0" GridPane.columnIndex="0"
+                       style="-fx-font-size: 13px; -fx-text-fill: #0f172a; -fx-font-weight: 600;"/>
+
+                <TextField fx:id="tfNumero"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"
+                           promptText="Ex : 2024001"
+                           style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 10;
+                                  -fx-background-radius: 10; -fx-padding: 10; -fx-pref-width: 280;"/>
+
+                <Label text="Date de création"
+                       GridPane.rowIndex="1" GridPane.columnIndex="0"
+                       style="-fx-font-size: 13px; -fx-text-fill: #0f172a; -fx-font-weight: 600;"/>
+
+                <DatePicker fx:id="dpDate"
+                            GridPane.rowIndex="1" GridPane.columnIndex="1"
+                            style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 10;
+                                   -fx-background-radius: 10; -fx-padding: 4;"/>
+            </GridPane>
+
+            <!-- Info box -->
+            <VBox spacing="8"
+                  style="-fx-background-color: #fff7ed; -fx-padding: 14;
+                         -fx-background-radius: 10; -fx-border-color: #fdba74; -fx-border-radius: 10;">
+                <Label text="Information"
+                       style="-fx-font-size: 13px; -fx-font-weight: 700; -fx-text-fill: #7c2d12;"/>
+                <Label text="Règle : un seul dossier par élève (relation 1–1)."
+                       wrapText="true"
+                       style="-fx-text-fill: #7c2d12; -fx-font-size: 12px;"/>
+                <Label text="Sauvegarde = création ou mise à jour automatique."
+                       wrapText="true"
+                       style="-fx-text-fill: #9a3412; -fx-font-size: 12px;"/>
+            </VBox>
+
+        </VBox>
+    </content>
+
+    <!-- BOUTONS -->
+    <buttonTypes>
+        <ButtonType text="Annuler" buttonData="CANCEL_CLOSE"/>
+        <ButtonType text="Sauvegarder" buttonData="OK_DONE"/>
+    </buttonTypes>
+
+</DialogPane>

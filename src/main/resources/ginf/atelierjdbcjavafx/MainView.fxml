@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ginf.atelierjdbcjavafx.controller.MainController"
+            stylesheets="@app.css">
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox fx:id="sidebar" spacing="10" prefWidth="220" styleClass="sidebar">
+            <Label text="Gestion" styleClass="brandTitle"/>
+            <Label text="Académique" styleClass="brandSub"/>
+
+            <Separator styleClass="sep"/>
+
+            <Button fx:id="btnDashboard" text="Dashboard" onAction="#goDashboard" styleClass="navBtn"/>
+            <Button fx:id="btnFilieres"  text="Filières"   onAction="#goFilieres"  styleClass="navBtn"/>
+            <Button fx:id="btnEleves"    text="Étudiants"  onAction="#goEleves"    styleClass="navBtn"/>
+            <Button fx:id="btnCours"     text="Cours"      onAction="#goCours"     styleClass="navBtn"/>
+            <Button text="Dossiers" onAction="#goDossiers" styleClass="navBtn"/>
+
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Label text="© JavaFX + JDBC" styleClass="footer"/>
+        </VBox>
+    </left>
+
+    <!-- CONTENT -->
+    <center>
+        <StackPane fx:id="contentPane" styleClass="contentPane"/>
+    </center>
+
+</BorderPane>

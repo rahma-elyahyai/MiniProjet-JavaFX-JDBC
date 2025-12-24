@@ -1,0 +1,56 @@
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-background-color: #f5f7fb;
+}
+
+/* Sidebar */
+.sidebar {
+    -fx-background-color: #2c5aa0; /* bleu nuit */
+    -fx-padding: 18;
+}
+
+.brandTitle {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: 700;
+}
+
+.brandSub {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12px;
+    -fx-padding: 0 0 10 0;
+}
+
+.sep {
+    -fx-opacity: 0.25;
+}
+
+.navBtn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 12;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.navBtn:hover {
+    -fx-background-color: rgba(148, 163, 184, 0.15);
+    -fx-text-fill: white;
+}
+
+.navBtn-active {
+    -fx-background-color: rgb(44, 90, 160);
+    -fx-text-fill: white;
+}
+
+.contentPane {
+    -fx-padding: 16;
+}
+
+.footer {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 11px;
+}

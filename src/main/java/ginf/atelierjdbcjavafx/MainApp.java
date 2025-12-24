@@ -5,26 +5,18 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-public class MainApp extends Application {
+        public class MainApp extends Application {
 
-    @Override
-    public void start(Stage stage) throws Exception {
-        FXMLLoader fxmlLoader = new FXMLLoader(
-                MainApp.class.getResource("/ginf/atelierjdbcjavafx/login-view.fxml")
-        );
-        Scene scene = new Scene(fxmlLoader.load(), 900, 850);
+            @Override
+            public void start(Stage stage) throws Exception {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/ginf/atelierjdbcjavafx/MainView.fxml"));
+                Scene scene = new Scene(loader.load(), 1100, 700);
+                stage.setTitle("Gestion Académique - JavaFX + JDBC");
+                stage.setScene(scene);
+                stage.show();
+            }
 
-        scene.getStylesheets().add(
-                MainApp.class.getResource("/ginf/atelierjdbcjavafx/style.css").toExternalForm()
-        );
-
-        stage.setTitle("Connexion");
-        stage.setScene(scene);
-        stage.setResizable(false);
-        stage.show();
-    }
-
-    public static void main(String[] args) {
-        launch();
-    }
-}
+            public static void main(String[] args) {
+                launch(args);
+            }
+        }
